@@ -1,0 +1,26 @@
+{
+  "configurations" : [
+    {
+      "id" : "A1B2C3D4-E5F6-4A7B-8C9D-0E1F2A3B4C5D",
+      "name" : "Default",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "codeCoverage" : false,
+    "testExecutionOrdering" : "random",
+    "testTimeoutsEnabled" : true
+  },
+  "testTargets" : [
+    {
+      "target" : {
+        "containerPath" : "container:BetterLogi.xcodeproj",
+        "identifier" : "000000000000000200000000",
+        "name" : "BetterLogiTests"
+      }
+    }
+  ],
+  "version" : 1
+}

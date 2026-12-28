@@ -1,0 +1,7 @@
+// Default signing for CI and fresh clones (Sign to Run Locally / ad-hoc).
+// Create Config/Local.xcconfig (gitignored) to sign with your Apple Development Team.
+CODE_SIGN_STYLE = Manual
+CODE_SIGN_IDENTITY = -
+DEVELOPMENT_TEAM =
+
+#include? "Local.xcconfig"

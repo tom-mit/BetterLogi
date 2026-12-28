@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <!-- Scroll wheel metallic gradient -->
+    <linearGradient id="wheelGrad" gradientUnits="userSpaceOnUse" x1="262" y1="442" x2="374" y2="554">
+      <stop offset="0%" stop-color="#F2F5F9"/>
+      <stop offset="50%" stop-color="#B0B8C5"/>
+      <stop offset="100%" stop-color="#5B6472"/>
+    </linearGradient>
+
+    <!-- Generic mouse upper shell gradient -->
+    <linearGradient id="mouseBodyGrad" gradientUnits="userSpaceOnUse" x1="0" y1="388" x2="0" y2="672">
+      <stop offset="0%" stop-color="#E7EBF1"/>
+      <stop offset="55%" stop-color="#C4CBD6"/>
+      <stop offset="100%" stop-color="#929BAA"/>
+    </linearGradient>
+
+    <!-- Lower side flank gradient (clean two-tone, no brand grooves) -->
+    <linearGradient id="mouseFlankGrad" gradientUnits="userSpaceOnUse" x1="0" y1="486" x2="0" y2="710">
+      <stop offset="0%" stop-color="#4B5361"/>
+      <stop offset="100%" stop-color="#2D333E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Scroll wheel (recessed behind left-front slope) -->
+  <circle cx="318" cy="498" r="56" fill="url(#wheelGrad)" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="3"/>
+
+  <!-- Generic mouse body with clean rounded rear -->
+  <path d="M 248 672 L 758 672 C 806 672, 830 626, 822 574 C 808 470, 720 388, 578 388 C 430 388, 304 468, 224 584 C 202 616, 210 672, 248 672 Z"
+        fill="url(#mouseBodyGrad)"/>
+
+  <!-- Clean two-tone lower side band (exact unclipped path matching outer silhouette) -->
+  <path d="M 220.43 589.89 C 344.60 506.46, 493.04 486.00, 650.00 486.00 C 711.82 486.00, 762.80 495.03, 803.25 511.27 C 812.71 530.80, 819.03 551.90, 822.00 574.00 C 830.00 626.00, 806.00 672.00, 758.00 672.00 L 248 672 C 212.24 672.00, 203.05 622.40, 220.43 589.89 Z"
+        fill="url(#mouseFlankGrad)"/>
+
+  <!-- Dividing seam highlight -->
+  <path d="M 220.43 589.89 C 344.60 506.46, 493.04 486.00, 650.00 486.00 C 711.82 486.00, 762.80 495.03, 803.25 511.27"
+        fill="none" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="4"/>
+
+  <!-- Crisp outer silhouette edge -->
+  <path d="M 248 672 L 758 672 C 806 672, 830 626, 822 574 C 808 470, 720 388, 578 388 C 430 388, 304 468, 224 584 C 202 616, 210 672, 248 672 Z"
+        fill="none" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="4"/>
+</svg>

@@ -1,0 +1,93 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: xcode-27
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Show toolchain versions
+        run: |
+          xcodebuild -version
+          swift --version
+
+      - name: Run unit tests
+        run: |
+          xcodebuild test \
+            -project BetterLogi.xcodeproj \
+            -scheme BetterLogi \
+            -destination 'platform=macOS,arch=arm64' \
+            CODE_SIGN_STYLE=Manual \
+            CODE_SIGN_IDENTITY="-" \
+            CODE_SIGNING_REQUIRED=NO \
+            DEVELOPMENT_TEAM=""
+
+      - name: Build Release app
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          xcodebuild build \
+            -project BetterLogi.xcodeproj \
+            -scheme BetterLogi \
+            -configuration Release \
+            -destination 'platform=macOS,arch=arm64' \
+            -derivedDataPath build/DerivedData \
+            MARKETING_VERSION="${VERSION}" \
+            CODE_SIGN_STYLE=Manual \
+            CODE_SIGN_IDENTITY="-" \
+            CODE_SIGNING_REQUIRED=NO \
+            DEVELOPMENT_TEAM="" \
+            DEPLOYMENT_POSTPROCESSING=YES \
+            STRIP_INSTALLED_PRODUCT=YES \
+            COPY_PHASE_STRIP=YES
+
+      - name: Verify app bundle signature
+        run: |
+          APP_PATH="build/DerivedData/Build/Products/Release/BetterLogi.app"
+          codesign --verify --deep --strict --verbose=2 "${APP_PATH}"
+          codesign -dvv "${APP_PATH}" 2>&1
+
+      - name: Package app and checksum
+        run: |
+          APP_PATH="build/DerivedData/Build/Products/Release/BetterLogi.app"
+          ARCHIVE_NAME="BetterLogi-${GITHUB_REF_NAME}-arm64.zip"
+          mkdir -p dist
+          ditto -c -k --sequesterRsrc --keepParent "${APP_PATH}" "dist/${ARCHIVE_NAME}"
+          (
+            cd dist
+            shasum -a 256 "${ARCHIVE_NAME}" > "${ARCHIVE_NAME}.sha256"
+            shasum -a 256 -c "${ARCHIVE_NAME}.sha256"
+          )
+
+      - name: Create draft GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          ARCHIVE_NAME="BetterLogi-${GITHUB_REF_NAME}-arm64.zip"
+          cat <<'EOF' > dist/release-notes.md
+          > **Note on macOS Gatekeeper:** This binary was built cleanly by GitHub Actions and is **ad-hoc signed** (not notarized with a paid Apple Developer ID).
+          > After moving `BetterLogi.app` to `/Applications`, remove the quarantine attribute once before launching:
+          > ```sh
+          > xattr -dr com.apple.quarantine /Applications/BetterLogi.app
+          > ```
+          > Alternatively, open **System Settings → Privacy & Security** and click **Open Anyway**.
+          >
+          > Because the build is ad-hoc signed, you may need to re-enable **BetterLogi** under *Privacy & Security → Accessibility* after updating.
+
+          EOF
+          gh release create "${GITHUB_REF_NAME}" \
+            "dist/${ARCHIVE_NAME}" \
+            "dist/${ARCHIVE_NAME}.sha256" \
+            --draft \
+            --title "BetterLogi ${GITHUB_REF_NAME}" \
+            --notes-file dist/release-notes.md \
+            --generate-notes

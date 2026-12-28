@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <!-- Forward button accent blue gradient -->
+    <linearGradient id="fwdBtnGrad" gradientUnits="userSpaceOnUse" x1="469.46" y1="492.36" x2="478.54" y2="549.64">
+      <stop offset="0%" stop-color="#40A9FF"/>
+      <stop offset="100%" stop-color="#0066E0"/>
+    </linearGradient>
+
+    <!-- Back button satin slate gradient -->
+    <linearGradient id="backBtnGrad" gradientUnits="userSpaceOnUse" x1="615.99" y1="478.02" x2="618.01" y2="535.98">
+      <stop offset="0%" stop-color="#D7DCE4"/>
+      <stop offset="100%" stop-color="#8B94A3"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Side button: Forward (front / left) in accent blue, rotation baked -->
+  <path d="M 429.96 498.61 L 508.97 486.10 C 520.97 484.20, 532.24 492.39, 534.14 504.39 L 536.33 518.21 C 538.23 530.22, 530.04 541.48, 518.04 543.39 L 439.03 555.90 C 427.03 557.80, 415.76 549.61, 413.86 537.61 L 411.67 523.79 C 409.77 511.78, 417.96 500.52, 429.96 498.61 Z"
+        fill="url(#fwdBtnGrad)"
+        stroke="#FFFFFF" stroke-opacity="0.88" stroke-width="4"/>
+
+  <!-- Side button: Back (rear / right) in satin silver-slate, rotation baked -->
+  <path d="M 577.01 479.38 L 654.96 476.66 C 667.11 476.23, 677.29 485.73, 677.72 497.88 L 678.21 511.87 C 678.63 524.01, 669.13 534.20, 656.99 534.62 L 579.04 537.34 C 566.89 537.77, 556.71 528.27, 556.28 516.12 L 555.79 502.13 C 555.37 489.99, 564.87 479.80, 577.01 479.38 Z"
+        fill="url(#backBtnGrad)"
+        stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="3.5"/>
+</svg>
